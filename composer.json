@@ -1,0 +1,6 @@
+{
+    "type": "project",
+    "require": {
+        "phpoffice/phpspreadsheet": "^4.3"
+    }
+}

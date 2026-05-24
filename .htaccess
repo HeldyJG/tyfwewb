@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /TF/
+
+    # Redirigir propiedades.html a index.html si no existe el archivo
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} ^/TF/vistas/propiedades\.html(\?.*)?$ [NC]
+    RewriteRule ^vistas/propiedades\.html$ /TF/index.html [L,R=302]
+
+    # Redirigir proyectos/[nombre].html a portafolio.html si no existe
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} ^/TF/vistas/proyectos/([^/]+)\.html$ [NC]
+    RewriteRule ^vistas/proyectos/([^/]+)\.html$ /TF/vistas/portafolio.html [L,R=302]
+
+    # Regla para SPA: redirigir todo a index.html si no es un archivo/directorio existente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+
+    # Permitir CORS para el proxy (dni-ruc-proxy.php)
+    <FilesMatch "^dni-ruc-proxy\.php$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "POST, GET, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    </FilesMatch>
+</IfModule>
+
+# Personalización del error 404
+ErrorDocument 404 /TF/error404.html

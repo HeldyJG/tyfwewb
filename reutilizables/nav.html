@@ -1,0 +1,111 @@
+<header>
+    <nav class="bg-white sticky top-0 w-full z-50 border-b border-gray-300 shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo (siempre visible, izquierda) -->
+                <div class="flex items-center">
+                    <a href="/TF/index.html" class="flex items-center">
+                        <img src="/TF/assets/img/TyF.svg" class="h-8 lg:h-10 w-auto logo-green-dark" alt="Logo T y F Servicios Inmobiliarios" loading="lazy"/>
+                    </a>
+                </div>
+
+                <!-- Menú desktop (≥1024px) -->
+                <div class="hidden lg:flex items-center flex-1 justify-between ml-8">
+                    <!-- Menú central -->
+                    <div class="flex space-x-6 xl:space-x-8 text-base font-semibold tracking-wide text-gray-700 items-center mx-auto">
+                        <a href="/TF/index.html" class="hover:text-[#037d44] px-3 py-2 transition duration-300">Inicio</a>
+                        
+                        <div class="relative group">
+                            <a href="/TF/vistas/portafolio.html" class="flex items-center hover:text-[#037d44] px-3 py-2 transition duration-300">
+                                Proyectos <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </a>
+                            <div id="proyectos-dropdown" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white border border-gray-200 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                                <div class="py-2" id="proyectos-menu-items">
+                                    <!-- Proyectos dinámicos -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <a href="/TF/vistas/propiedades.html" class="flex items-center hover:text-[#037d44] px-3 py-2 transition duration-300">
+                                Propiedades <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </a>
+                            <div id="propiedades-dropdown" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white border border-gray-200 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                                <div class="py-2">
+                                    <!-- Tipos de propiedad dinámicos -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="/TF/vistas/construccion.html" class="hover:text-[#037d44] px-3 py-2 transition duration-300">Construcción</a>
+                        <a href="/TF/vistas/contacto.html" class="hover:text-[#037d44] px-3 py-2 transition duration-300">Contacto</a>
+                    </div>
+
+                    <!-- Redes sociales (derecha) -->
+                    <div class="flex">
+                        <a href="https://www.facebook.com/tyfasesoriainmobiliaria/" aria-label="Facebook" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-facebook-f text-[#045755] hover:text-[#339f4e] text-xl transition-all duration-300 transform hover:scale-110 px-3"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tyf_inmobiliaria?_t=ZM-8wKXNjXnPd8&_r=1" aria-label="TikTok" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-tiktok text-[#045755] hover:text-[#339f4e] text-xl transition-all duration-300 transform hover:scale-110 px-3"></i>
+                        </a>
+                        <a href="https://www.instagram.com/tyf_asesoria_inmobiliaria?igsh=NHA5eG9kZW12b3dz" aria-label="Instagram" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-instagram text-[#045755] hover:text-[#339f4e] text-xl transition-all duration-300 transform hover:scale-110 px-3"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botón hamburguesa (mobile) -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" class="p-2 text-gray-700 hover:text-[#037d44]" aria-label="Abrir menú">
+                        <svg class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menú móvil (<1024px) -->
+            <div id="mobile-menu" class="lg:hidden bg-white overflow-hidden transition-all duration-300 max-h-0">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <!-- Redes sociales (arriba) -->
+                    <div class="flex justify-center space-x-6 py-3">
+                        <a href="https://www.facebook.com/tyfasesoriainmobiliaria/" aria-label="Facebook" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-facebook-f text-[#b28c68] hover:text-[#037d44] text-xl transition-all duration-300 transform hover:scale-110"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tyf_inmobiliaria?_t=ZM-8wKXNjXnPd8&_r=1" aria-label="TikTok" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-tiktok text-[#b28c68] hover:text-[#037d44] text-xl transition-all duration-300 transform hover:scale-110"></i>
+                        </a>
+                        <a href="https://www.instagram.com/tyf_asesoria_inmobiliaria?igsh=NHA5eG9kZW12b3dz" aria-label="Instagram" target="_blank" rel="noopener" class="inline-flex items-center">
+                            <i class="fab fa-instagram text-[#b28c68] hover:text-[#037d44] text-xl transition-all duration-300 transform hover:scale-110"></i>
+                        </a>
+                    </div>
+
+                    <!-- Enlaces del menú -->
+                    <a href="/TF/index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#037d44] hover:bg-gray-50">Inicio</a>
+                    
+                    <div class="relative">
+                        <button id="proyectos-mobile-btn" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#037d44] hover:bg-gray-50">
+                            Proyectos <i id="proyectos-arrow" class="fas fa-chevron-down ml-2 text-xs transition-transform duration-300"></i>
+                        </button>
+                        <div id="proyectos-mobile-submenu" class="hidden pl-4 transition-all duration-300">
+                            <!-- Proyectos dinámicos -->
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button id="propiedades-mobile-btn" class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#037d44] hover:bg-gray-50">
+                            Propiedades <i id="propiedades-arrow" class="fas fa-chevron-down ml-2 text-xs transition-transform duration-300"></i>
+                        </button>
+                        <div id="propiedades-mobile-submenu" class="hidden pl-4 transition-all duration-300">
+                            <!-- Tipos de propiedad dinámicos -->
+                        </div>
+                    </div>
+
+                    <a href="/TF/vistas/construccion.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#037d44] hover:bg-gray-50">Construcción</a>
+                    <a href="/TF/vistas/contacto.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-[#037d44] hover:bg-gray-50">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Portafolio de Proyectos</title>
+        <link rel="icon" type="image/x-icon" href="/TF/assets/img/tyf.ico">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css?v=6.4.0">
+        <link rel="stylesheet" href="/TF/assets/css/global.css">
+        <link rel="stylesheet" href="/TF/assets/css/portafolio.css">
+        <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    </head>
+    <body class="font-sans bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+        <div id="nav-container"></div>
+        <div class="flex-grow">
+            <main class="py-16 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto text-center mb-20">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 animate-float" style="animation-delay: 0.2s">
+                        <span class="gradient-text wotm">Portafolio de Proyectos</span>
+                    </h1>
+                    <div class="max-w-2xl mx-auto animate-float" style="animation-delay: 0.3s">
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Descubre nuestra selección de proyectos emblemáticos donde la excelencia en diseño y construcción se unen para crear espacios excepcionales.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10" id="projects-container">
+                    <div class="text-center col-span-2 py-12" id="loading-message">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#124734] mb-4"></div>
+                        <p class="text-gray-600">Cargando proyectos...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div id="contacto-container"></div>
+        <div id="footer-container"></div>
+
+        <script src="/TF/assets/js/reut.js"></script>
+        <script>
+            async function loadProjects() {
+                const container = document.getElementById('projects-container');
+                try {
+                    const response = await fetch('/TF/api/cat-proy/cat-proy-ctrl.php');
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    // Si hay un error en la respuesta
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+                    
+                    // Verificar si la respuesta tiene la estructura esperada
+                    if (!data.proyectos) {
+                        throw new Error("La respuesta del servidor no contiene datos de proyectos");
+                    }
+                    
+                    // Extraer solo los proyectos y mapear las propiedades necesarias
+                    const projectsData = data.proyectos.map(project => ({
+                        nombre: project.nombre || 'Proyecto sin nombre',
+                        url: project.url || '#',
+                        imagen: project.imagen || '/TF/assets/img/imagenotfound.webp'
+                    }));
+                    
+                    //console.log('Proyectos procesados:', projectsData);
+                    
+                    if (!Array.isArray(projectsData) || projectsData.length === 0) {
+                        container.innerHTML = `
+                            <div class="col-span-2 text-center py-12">
+                                <div class="text-gray-500 text-lg">No hay proyectos disponibles</div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    renderProjects(projectsData);
+                    
+                } catch (error) {
+                    console.error('Error al cargar proyectos:', error);
+                    container.innerHTML = `
+                        <div class="col-span-2 text-center py-12">
+                            <div class="text-red-500 text-lg font-medium mb-2">Error al cargar proyectos</div>
+                            <p class="text-gray-600 mb-4">${error.message}</p>
+                            <button id="retry-button" class="mt-4 px-6 py-2 bg-[#124734] text-white rounded-lg hover:bg-[#0d3624] transition">
+                                <i class="fas fa-sync-alt mr-2"></i> Reintentar
+                            </button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('retry-button').addEventListener('click', loadProjects);
+                }
+            }
+
+            function renderProjects(projects) {
+                const container = document.getElementById('projects-container');
+                let html = '';
+                
+                projects.forEach((project, index) => {
+                    const delay = 0.4 + (index * 0.1);
+                    
+                    // Extraemos directamente las propiedades que necesitamos
+                    const { nombre, url, imagen } = project;
+                    
+                    html += `
+                        <div class="project-card animate-float" style="animation-delay: ${delay}s">
+                            <div class="project-inner h-full bg-white rounded-xl shadow-2xl overflow-hidden shine-hover">
+                                <div class="relative h-96 overflow-hidden">
+                                    <img class="w-full h-full object-cover transition-transform duration-700 ease-out" 
+                                        src="${imagen}" 
+                                        alt="${nombre}"
+                                        loading="lazy"
+                                        onerror="this.src='/TF/assets/img/imagenotfound.webp'"/>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-8">
+                                        <div class="mb-6">
+                                            <h3 class="text-3xl font-['Playfair+Display'] font-semibold text-white mt-1">${nombre}</h3>
+                                        </div>
+                                        <a href="/TF/vistas/proyectos/${url}" class="fancy-underline inline-flex items-center text-white text-lg font-medium group">
+                                            Explorar proyecto
+                                            <span class="ml-3 transition-all duration-500 group-hover:ml-4">
+                                                <i class="fas fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+
+            // Inicialización
+            document.addEventListener('DOMContentLoaded', function() {
+                loadProjects();
+            });
+        </script>
+    </body>
+</html>

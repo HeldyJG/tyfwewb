@@ -1,0 +1,29 @@
+.category-item {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.category-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modal-image {
+    max-height: 70vh;
+    max-width: 90vw;
+    object-fit: contain;
+}
+
+.nav-btn {
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.image-counter {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}

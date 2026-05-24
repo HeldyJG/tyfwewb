@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Página no encontrada | 404</title>
+        <link rel="icon" type="image/x-icon" href="assets/img/tyf.ico"/>
+        <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+        <script>
+            tailwind.config = {
+            theme: {
+                extend: {
+                fontFamily: {
+                    sans: ['"Inter"', 'sans-serif'],
+                },
+                colors: {
+                    primary: '#277750',
+                    dark: '#1F2937',
+                }
+                }
+            }
+            }
+        </script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex items-center justify-center p-4 font-sans">
+        <div class="max-w-6xl w-full grid md:grid-cols-2 gap-10 items-center">
+            <!-- Columna Izquierda: Imagen -->
+            <div class="text-center md:text-left">
+                <img src="/TF/assets/img/teffi404.webp" alt="Error 404 - Página no encontrada" class="w-full max-w-md mx-auto md:mx-0 rounded-lg hover:scale-105 transition duration-300">
+            </div>
+            <!-- Columna Derecha: Texto -->
+            <div>
+                <h1 class="text-5xl md:text-6xl font-bold text-dark dark:text-white mb-4">
+                    <span class="text-primary">404</span> Página no encontrada
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-4">
+                    Parece que tomaste un desvío inesperado. Esta página decidió explorar otros caminos.
+                </p>
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow-sm mb-6 border border-gray-100 dark:border-gray-700">
+                    <p class="text-gray-700 dark:text-gray-300 mb-2 font-semibold">Posibles razones:</p>
+                    <ul class="text-gray-600 dark:text-gray-400 text-sm space-y-1 list-disc pl-5">
+                    <li>La dirección URL se escribió incorrectamente</li>
+                    <li>La página fue movida o eliminada</li>
+                    <li>El enlace que seguiste está desactualizado</li>
+                    <li>El servidor no puede encontrar la ruta solicitada</li>
+                    </ul>
+                </div>
+                <div class="flex justify-center">
+                    <a href="/TF/index.html" class="inline-block bg-primary hover:bg-green-600 text-white font-semibold px-6 py-3 rounded-lg transition duration-200">
+                        Volver a la página principal
+                    </a>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 mt-4 text-center">
+                    No te preocupes, hasta los mapas se equivocan a veces 🗺️
+                </p>
+            </div>
+        </div>
+    </body>
+</html>

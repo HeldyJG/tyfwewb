@@ -1,0 +1,21 @@
+# Dependencias
+/vendor/
+
+# Archivos de configuración con credenciales
+# (si quieres proteger la conexión, descomenta la siguiente línea)
+# api/config/conexion.php
+
+# Archivos generados dinámicamente
+vistas/propiedades.html
+vistas/proyectos/*.html
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

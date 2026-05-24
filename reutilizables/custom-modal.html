@@ -1,0 +1,36 @@
+<div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center" style="z-index: 1001;">
+    <div class="bg-white p-8 rounded-[1.5rem] shadow-lg max-w-md w-full mx-4">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">¡Hola, completa el formulario!</h2>
+        <p class="text-gray-700 mb-6">
+            Para contactarte con un asesor, necesitamos que completes el formulario de contacto. ¿Deseas ir al
+            formulario ahora?
+        </p>
+        <div class="flex justify-end space-x-4">
+            <button id="cancelButton"
+                class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-600 hover:text-white transition-all duration-300 ease-in-out transform hover:scale-105">
+                Cancelar
+            </button>
+            <button id="acceptButton"
+                class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-800 hover:shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105">
+                Ir al formulario
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="relative">
+    <button id="openChat" aria-label="Contactar Asesores" class="fixed bottom-4 right-4 bg-green-500 text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center cursor-pointer" style="z-index: 1000;">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </button>
+</div>
+
+<div id="camaleon-container" class="fixed bottom-[100px] right-[20px] z-[1000] transition-all duration-300 ease-in-out opacity-0 hidden">
+    <div id="mensaje-teffi" class="max-w-[400px] whitespace-normal break-words rounded-[25px] p-3 bg-gray-500 text-white relative w-[200px]
+                                mx-auto mb-2.5 font-sans text-center opacity-0 transition-opacity duration-300 ease-in-out">
+        ¡Contáctate con nosotros pulsando el botón de WhatsApp!
+        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 border-[10px] border-solid border-t-gray-500 border-x-transparent border-b-transparent"></div>
+    </div>
+    <div>
+        <img class="w-[200px] rounded-full border-8 border-double border-[#f5e8e8] cursor-pointer" src="/TF/assets/img/teffi.webp" alt="Camaleón">
+    </div>
+</div>

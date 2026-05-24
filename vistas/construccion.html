@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>T y F Servicios Inmobiliarios</title>
+    <link rel="icon" type="image/x-icon" href="/TF/assets/img/tyf.ico">
+    <link rel="stylesheet" href="/TF/assets/css/global.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a535c',
+                        secondary: '#4ecdc4',
+                        accent: '#88d8b0',
+                        light: '#f7fff7',
+                        dark: '#1a535c',
+                        'hover-green': '#3bb4ab',
+                        'light-green': '#d1f2eb',
+                    },
+                    animation: {
+                        sparkle: 'sparkle 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        sparkle: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '50%': { transform: 'scale(1.2)', opacity: '0.7' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-gray-800 ">
+    <div id="nav-container"></div>
+    
+    <div class="relative min-h-screen overflow-hidden  from-teal-900/95 via-teal-800/90 to-teal-400/90">
+        <section>
+            <div class="container mx-auto px-4 py-12 md:py-20 lg:py-24">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <!-- Contenido de texto ajustado a la derecha -->
+                    <div class="lg:w-1/2 space-y-6 lg:ml-10 xl:ml-12 2xl:ml-16 lg:translate-x-2">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                            Construye tu 
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-yellow-300 to-teal-500 animate-gradient-x">
+                                proyecto
+                            </span>
+                            o véndenos tu propiedad
+                        </h1>
+                  
+                        <p class="text-xl text-gray-600 lg:pr-16 xl:pr-24">
+                            ¿Tienes un terreno sin construir o una propiedad en venta?
+                            En T&F te ofrecemos asesoría, construcción y compra directa de inmuebles.
+                            👉 Solicita tu cotización o inicia el proceso de venta hoy mismo.
+                        </p>
+                        
+                        <div class="mt-12 flex flex-col sm:flex-row justify-center sm:justify-start items-center gap-4 sm:gap-6 ml-0 sm:ml-4">
+                            <button class="bg-primary hover:bg-dark text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-full uppercase transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-sm sm:text-base" id="openModalBtn2">
+                                Quiero construir
+                            </button>
+                            <button class="bg-secondary hover:bg-hover-green text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-full uppercase transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-sm sm:text-base" id="openModalBtn3">
+                                Quiero vender mi propiedad
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Contenedor de imágenes modificado -->
+                    <div class="lg:w-1/2 relative">
+                        <div class="relative flex items-end justify-end">
+                            <!-- Imagen del edificio más a la derecha -->
+                            <div class="w-full lg:w-[500%] rounded-xl overflow-hidden ml-4">
+                                <img src="/TF/assets/img/teffi_section.png" alt="Vista frontal de una casa moderna">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="py-12 md:py-20 px-4 sm:px-5 text-center relative overflow-hidden bg-gradient-to-b from-[#28746f] to-[#63c0b6]">
+            <!-- Título en blanco -->
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8 md:mb-12 relative">
+                Proyectos Referenciales
+                <span class="block w-16 sm:w-20 md:w-24 h-1 bg-secondary mx-auto mt-2 sm:mt-3 md:mt-4"></span>
+            </h2>
+            
+            <!-- Contenedor principal del carrusel -->
+            <div class="relative max-w-6xl mx-auto px-2 sm:px-4 md:px-10">
+                <!-- Flecha izquierda -->
+                <button id="prev-btn" class="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 sm:p-3 rounded-full shadow-md transition-all -ml-2 sm:-ml-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                
+                <!-- Contenedor visible (máscara) -->
+                <div class="overflow-hidden">
+                    <!-- Contenedor de slides - importante el ancho completo -->
+                    <div id="projects-carousel" class="flex transition-transform duration-500 ease-in-out w-full">
+                        <!-- Slide 1 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Casa Moderna" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Casa Moderna</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Diseño contemporáneo, espacios abiertos y acabados de alta calidad.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Edificio Multifamiliar" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Edificio Multifamiliar</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Construcción eficiente y segura para proyectos de mayor escala.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 3 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Remodelación Integral" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Remodelación Integral</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Transformamos y renovamos tus espacios para darles nueva vida.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 4 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Casa de Playa" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Casa de Playa</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Diseños resistentes a la humedad con acabados premium.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 5 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Departamento Minimalista" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Departamento Minimalista</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Optimización de espacios con diseño funcional y elegante.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 6 -->
+                        <div class="w-full sm:w-1/2 md:w-1/3 px-2 sm:px-3 md:px-4 flex-shrink-0">
+                            <div class="flex flex-col bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full">
+                                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Remodelación Integral" class="w-full h-40 sm:h-48 object-cover">
+                                <div class="p-4 sm:p-6 flex flex-col flex-grow">
+                                    <h3 class="text-lg sm:text-xl font-bold text-primary mb-2">Remodelación Integral</h3>
+                                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 flex-grow">Transformamos y renovamos tus espacios para darles nueva vida.</p>
+                                    <a href="#" class="text-sm sm:text-base border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-1 sm:py-2 px-4 sm:px-6 rounded-full transition-colors duration-300 inline-block">Ver detalles</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flecha derecha -->
+                <button id="next-btn" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 sm:p-3 rounded-full shadow-md transition-all -mr-2 sm:-mr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+                
+                <!-- Indicadores de paginación (puntos) -->
+                <div id="pagination" class="flex justify-center mt-6 md:mt-8 space-x-2">
+                    <!-- Los puntos se generarán con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-20 px-5 text-center bg-light">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12 relative">
+                Servicios
+                <span class="block w-24 h-1 bg-secondary mx-auto mt-4"></span>
+            </h2>
+            
+            <!-- Contenedor modificado con flex y misma altura -->
+            <div class="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
+                <!-- Servicio 1 -->
+                <div class="flex flex-col bg-transparent rounded-xl p-6 w-full sm:w-[45%] lg:w-[30%] h-full" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-accent text-5xl mb-5">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-primary mb-2">Construcción</h3>
+                        <p class="text-gray-600 flex-grow">Desde cero hasta la entrega final, con los más altos estándares de calidad.</p>
+                    </div>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="flex flex-col bg-transparent rounded-xl p-6 w-full sm:w-[45%] lg:w-[30%] h-full" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-accent text-5xl mb-5">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <div class="flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-primary mb-2">Remodelación</h3>
+                        <p class="text-gray-600 flex-grow">Transformamos tus espacios existentes para adaptarlos a tus nuevas necesidades.</p>
+                    </div>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="flex flex-col bg-transparent rounded-xl p-6 w-full sm:w-[45%] lg:w-[30%] h-full" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-accent text-5xl mb-5">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <div class="flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-primary mb-2">Diseño</h3>
+                        <p class="text-gray-600 flex-grow">Creación de planos y diseños personalizados para hacer realidad tu visión.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para Construir -->
+        <div class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4" id="buildModal">
+            <!-- Contenedor principal con gradiente moderno y formas geométricas -->
+            <div class="bg-gradient-to-br from-blue-100/90 via-cyan-100/80 to-sky-100/70 backdrop-blur-lg rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-gray-300 shadow-xl shadow-blue-500/10">
+                <!-- Fondo abstracto geométrico mejorado -->
+                <div class="absolute inset-0 overflow-hidden z-0 opacity-70">
+                    <!-- Formas geométricas abstractas -->
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-cyan-300/20 rounded-full filter blur-[80px]"></div>
+                    <div class="absolute bottom-0 right-0 w-40 h-40 bg-blue-300/20 rounded-full filter blur-[100px]"></div>
+                    <div class="absolute top-1/3 right-1/4 w-24 h-24 bg-sky-300/20 rotate-45 filter blur-[60px]"></div>
+                    <div class="absolute bottom-1/4 left-1/3 w-20 h-20 bg-white/20 rounded-lg rotate-12 filter blur-[40px]"></div>
+                    
+                    <!-- Líneas diagonales decorativas -->
+                    <div class="absolute inset-0 opacity-20">
+                        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform rotate-15 origin-left"></div>
+                        <div class="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform -rotate-12 origin-left"></div>
+                        <div class="absolute bottom-1/3 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform rotate-8 origin-left"></div>
+                    </div>
+                </div>
+                
+                <!-- Botón de cierre con estilo moderno -->
+                <button class="absolute top-4 right-4 z-50 p-2 rounded-full bg-white/80 hover:bg-white shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 group focus:outline-none focus:ring-2 focus:ring-blue-500" id="closeBuildModalBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 group-hover:text-blue-600 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <!-- Encabezado del formulario -->
+                <div class="p-8 relative z-10">
+                    <form id="buildForm">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Quiero construir</h2>
+                        <p class="text-gray-600 mb-6">¿Estás listo para construir la casa o edificio de tus sueños? Completa este formulario y un asesor se pondrá en contacto contigo para ayudarte en cada paso del proyecto.</p>
+                        <p class="text-sm text-blue-600 mb-8">La ubicación del terreno y otros detalles técnicos serán tratados directamente por nuestro asesor especializado.</p>
+                        
+                        <div class="space-y-6">
+                           <!-- DNI o RUC PRIMERO -->
+                            <div>
+                                <label for="buildDni" class="block font-medium text-gray-700 mb-2">
+                                    DNI o RUC* 
+                                    <span class="text-xs text-blue-600">(Completa este campo primero)</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="text" id="buildDni" name="buildDni" class="w-full px-4 py-3 pr-24 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" required placeholder="Ingresa tu DNI (8 dígitos) o RUC (11 dígitos)" maxlength="11">
+                                    <button type="button" id="buildConsultBtn" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs transition-all duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                                        <i class="fas fa-search mr-1"></i>Buscar
+                                    </button>
+                                </div>
+                                
+                                <!-- Resultado de la consulta -->
+                                <div id="buildDniResult" class="mt-2 p-3 bg-green-50 border border-green-200 rounded-lg hidden">
+                                    <div class="text-sm text-green-800" id="buildDniResultContent"></div>
+                                </div>
+                                <div id="buildDniError" class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg hidden">
+                                    <div class="text-sm text-red-800" id="buildDniErrorContent"></div>
+                                </div>
+                                
+                                <!-- Mensaje informativo -->
+                                <p class="text-xs text-blue-600 mt-1">
+                                    Al completar tu DNI (8 dígitos) o RUC (11 dígitos), buscaremos automáticamente tus datos
+                                </p>
+                            </div>
+                            
+                            <!-- Nombre completo DESPUÉS (se autocompleta) -->
+                            <div>
+                                <label for="buildName" class="block font-medium text-gray-700 mb-2">
+                                    Nombre completo*
+                                    <span class="text-xs text-gray-500 ml-2">(Se completará automáticamente)</span>
+                                </label>
+                                <input type="text" id="buildName" name="buildName" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" required placeholder="Completa primero tu DNI o RUC" disabled>
+                            </div>
+                            
+                            
+                           <div class="relative"> <!-- Añade relative al contenedor padre -->
+    <label for="buildPhone" class="block font-medium text-gray-700 mb-2">Teléfono de contacto*</label>
+    <input type="tel" id="buildPhone" name="buildPhone" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" required placeholder="Completa primero tu DNI o RUC" disabled>
+</div>
+                            
+                            <!-- Tipo de proyecto -->
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-2">Tipo de proyecto que deseas construir*</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input type="radio" name="buildType" id="buildType1" value="Casa" class="hidden peer" checked required>
+                                        <label for="buildType1" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-blue-100 peer-checked:bg-blue-200 peer-checked:border-blue-400">
+                                            Casa
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="buildType" id="buildType2" value="Departamento" class="hidden peer">
+                                        <label for="buildType2" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-blue-100 peer-checked:bg-blue-200 peer-checked:border-blue-400">
+                                            Multifamiliar
+                                        </label>
+                                    </div>
+                                    <div>
+    <input type="radio" name="buildType" id="buildType3" value="Otro" class="hidden peer">
+    <label for="buildType3" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-blue-100 peer-checked:bg-blue-200 peer-checked:border-blue-400">
+        Otro
+    </label>
+</div>
+<!-- Añade este div después del grupo de radio buttons -->
+<div id="buildTypeOtherContainer" class="hidden mt-3">
+    <label for="buildTypeOther" class="block font-medium text-gray-700 mb-2">Especifica el tipo de proyecto</label>
+    <input type="text" id="buildTypeOther" name="buildTypeOther" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" placeholder="Ej: Edificio comercial, casa de playa...">
+</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Qué deseas hacer -->
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-2">¿Qué deseas hacer?*</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input type="radio" name="buildAction" id="buildAction1" value="Construcción nueva" class="hidden peer" checked required>
+                                        <label for="buildAction1" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-blue-100 peer-checked:bg-blue-200 peer-checked:border-blue-400">
+                                            Construcción nueva
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="buildAction" id="buildAction2" value="Remodelación" class="hidden peer">
+                                        <label for="buildAction2" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-blue-100 peer-checked:bg-blue-200 peer-checked:border-blue-400">
+                                            Remodelación
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Área del terreno -->
+                            <div>
+                                <label for="buildArea" class="block font-medium text-gray-700 mb-2">Área del terreno (en m²)*</label>
+                                <input type="number" id="buildArea" name="buildArea" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" required placeholder="Ej: 120">
+                            </div>
+                            
+                            <!-- Número de pisos -->
+                            <div>
+                                <label for="buildFloors" class="block font-medium text-gray-700 mb-2">Número de pisos estimado*</label>
+                                <select id="buildFloors" name="buildFloors" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent appearance-none transition-all" required>
+                                    <option value="">Seleccione</option>
+                                    <option value="1">1 piso</option>
+                                    <option value="2">2 pisos</option>
+                                    <option value="3">3 pisos</option>
+                                    <option value="4+">4 o más pisos</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Cuándo iniciar -->
+                            <div>
+                                <label for="buildStart" class="block font-medium text-gray-700 mb-2">¿Cuándo te gustaría iniciar el proyecto?*</label>
+                                <select id="buildStart" name="buildStart" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent appearance-none transition-all" required>
+                                    <option value="">Seleccione</option>
+                                    <option value="< 3 meses">Menos de 3 meses</option>
+                                    <option value="3-6 meses">3-6 meses</option>
+                                    <option value="> 6 meses">Más de 6 meses</option>
+                                    <option value="No definido">Aún no lo sé</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Estilo deseado -->
+                            <div>
+                                <label for="buildStyle" class="block font-medium text-gray-700 mb-2">Estilo deseado de construcción*</label>
+                                <select id="buildStyle" name="buildStyle" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent appearance-none transition-all" required>
+                                    <option value="">Seleccione</option>
+                                    <option value="Rústico">Rústico</option>
+                                    <option value="Moderno">Moderno</option>
+                                    <option value="Tradicional">Tradicional</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Comentarios -->
+                            <div>
+                                <label for="buildComments" class="block font-medium text-gray-700 mb-2">Comentarios adicionales (opcional)</label>
+                                <textarea id="buildComments" name="buildComments" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all" rows="3" placeholder="Describe cualquier detalle adicional..."></textarea>
+                            </div>
+                            
+                            <p class="text-sm text-blue-600 mt-4">Un asesor te contactará para hablar sobre la ubicación, permisos, ideas y más detalles específicos del proyecto.</p>
+                            
+                            <!-- Botón de enviar -->
+                            <div class="flex justify-end mt-6">
+                                <button type="submit" class="bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-blue-500/30 flex items-center group" id="submitBuildForm">
+                                    Enviar por WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para Vender -->
+        <div class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4" id="sellModal">
+            <!-- Contenedor principal con gradiente moderno y formas geométricas -->
+            <div class="bg-gradient-to-br from-green-100/90 via-emerald-100/80 to-teal-100/70 backdrop-blur-lg rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-gray-300 shadow-xl shadow-green-500/10">
+                <!-- Fondo abstracto geométrico mejorado -->
+                <div class="absolute inset-0 overflow-hidden z-0 opacity-70">
+                    <!-- Formas geométricas abstractas -->
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-300/20 rounded-full filter blur-[80px]"></div>
+                    <div class="absolute bottom-0 right-0 w-40 h-40 bg-green-300/20 rounded-full filter blur-[100px]"></div>
+                    <div class="absolute top-1/3 right-1/4 w-24 h-24 bg-teal-300/20 rotate-45 filter blur-[60px]"></div>
+                    <div class="absolute bottom-1/4 left-1/3 w-20 h-20 bg-white/20 rounded-lg rotate-12 filter blur-[40px]"></div>
+                    
+                    <!-- Líneas diagonales decorativas -->
+                    <div class="absolute inset-0 opacity-20">
+                        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform rotate-15 origin-left"></div>
+                        <div class="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform -rotate-12 origin-left"></div>
+                        <div class="absolute bottom-1/3 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent transform rotate-8 origin-left"></div>
+                    </div>
+                </div>
+                
+                <!-- Botón de cierre con estilo moderno -->
+                <button class="absolute top-4 right-4 z-50 p-2 rounded-full bg-white/80 hover:bg-white shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-110 group focus:outline-none focus:ring-2 focus:ring-green-500" id="closeSellModalBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 group-hover:text-green-600 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <!-- Encabezado del formulario -->
+                <div class="p-8 relative z-10">
+                    <form id="sellForm">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Quiero vender mi propiedad</h2>
+                        <p class="text-gray-600 mb-6">¿Tienes una propiedad que deseas vender? Completa este breve formulario para que uno de nuestros asesores te contacte y te oriente en el proceso.</p>
+                        <p class="text-sm text-green-600 mb-8">La ubicación exacta, estado legal y otros detalles serán conversados directamente con nuestro asesor.</p>
+                        
+                         <div class="space-y-6">
+                            <!-- DNI o RUC PRIMERO -->
+                            <div>
+                                <label for="sellDni" class="block font-medium text-gray-700 mb-2">
+                                    DNI o RUC* 
+                                    <span class="text-xs text-green-600">(Completa este campo primero)</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="text" id="sellDni" name="sellDni" class="w-full px-4 py-3 pr-24 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" required placeholder="Ingresa tu DNI (8 dígitos) o RUC (11 dígitos)" maxlength="11">
+                                    <button type="button" id="sellConsultBtn" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs transition-all duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                                        <i class="fas fa-search mr-1"></i>Buscar
+                                    </button>
+                                </div>
+                                
+                                <!-- Resultado de la consulta -->
+                                <div id="sellDniResult" class="mt-2 p-3 bg-green-50 border border-green-200 rounded-lg hidden">
+                                    <div class="text-sm text-green-800" id="sellDniResultContent"></div>
+                                </div>
+                                <div id="sellDniError" class="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg hidden">
+                                    <div class="text-sm text-red-800" id="sellDniErrorContent"></div>
+                                </div>
+                                
+                                <!-- Mensaje informativo -->
+                                <p class="text-xs text-green-600 mt-1">
+                                    Al completar tu DNI (8 dígitos) o RUC (11 dígitos), buscaremos automáticamente tus datos
+                                </p>
+                            </div>
+                            
+                            <!-- Nombre completo DESPUÉS (se autocompleta) -->
+                            <div>
+                                <label for="sellName" class="block font-medium text-gray-700 mb-2">
+                                    Nombre completo*
+                                    <span class="text-xs text-gray-500 ml-2">(Se completará automáticamente)</span>
+                                </label>
+                                <input type="text" id="sellName" name="sellName" class="w-full px-4 py-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" required placeholder="Completa primero tu DNI o RUC" disabled>
+                            </div>
+                            
+                            
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="sellPhone" class="block font-medium text-gray-700 mb-2">Teléfono de contacto*</label>
+                                <input type="tel" id="sellPhone" name="sellPhone" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" required placeholder="Completa primero tu DNI o RUC" disabled>
+                            </div>
+                            
+                            <!-- Tipo de propiedad -->
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-2">Tipo de propiedad que deseas vender*</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input type="radio" name="sellType" id="sellType1" value="Casa" class="hidden peer" checked required>
+                                        <label for="sellType1" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            Casa
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="sellType" id="sellType2" value="Departamento" class="hidden peer">
+                                        <label for="sellType2" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            Departamento
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="sellType" id="sellType3" value="Terreno" class="hidden peer">
+                                        <label for="sellType3" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            Terreno
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="sellType" id="sellType4" value="Otro" class="hidden peer">
+                                        <label for="sellType4" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            Otro
+                                        </label>
+                                    </div>
+                                    <!-- Dentro del formulario de venta, después del grupo de radio buttons de sellType -->
+<div id="sellTypeOtherContainer" class="hidden mt-3">
+    <label for="sellTypeOther" class="block font-medium text-gray-700 mb-2">Especifica el tipo de propiedad</label>
+    <input type="text" id="sellTypeOther" name="sellTypeOther" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" placeholder="Ej: Local comercial, oficina...">
+</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Número de pisos -->
+                            <div>
+                                <label for="sellFloors" class="block font-medium text-gray-700 mb-2">Número de pisos o áreas construidas (si aplica)</label>
+                                <input type="text" id="sellFloors" name="sellFloors" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" placeholder="Ej: 2 pisos, 150m² construidos">
+                            </div>
+                            
+                            <!-- Estado del inmueble -->
+                            <div>
+                                <label for="sellCondition" class="block font-medium text-gray-700 mb-2">Breve descripción del estado del inmueble*</label>
+                                <textarea id="sellCondition" name="sellCondition" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" rows="2" required placeholder="Ej: Casa en buen estado, 3 dormitorios, necesita pintura..."></textarea>
+                            </div>
+                            
+                            <!-- Cuenta con fotos -->
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-2">¿Cuenta con fotos o videos?*</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input type="radio" name="sellPhotos" id="sellPhotos1" value="Sí" class="hidden peer" checked required>
+                                        <label for="sellPhotos1" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            Sí
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <input type="radio" name="sellPhotos" id="sellPhotos2" value="No" class="hidden peer">
+                                        <label for="sellPhotos2" class="block p-4 bg-white/80 border border-gray-300 rounded-lg text-center cursor-pointer transition-all duration-300 text-gray-700 hover:bg-green-100 peer-checked:bg-green-200 peer-checked:border-green-400">
+                                            No
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Comentarios -->
+                            <div>
+                                <label for="sellComments" class="block font-medium text-gray-700 mb-2">Comentarios adicionales (opcional)</label>
+                                <textarea id="sellComments" name="sellComments" class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" rows="3" placeholder="Describe cualquier detalle adicional..."></textarea>
+                            </div>
+                            
+                            <p class="text-sm text-green-600 mt-4">Un asesor te contactará para conversar sobre la ubicación, documentación y pasos a seguir para concretar la venta.</p>
+                            
+                            <!-- Botón de enviar -->
+                            <div class="flex justify-end mt-6">
+                                <button type="submit" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-green-500/30 flex items-center group" id="submitSellForm">
+                                    Enviar por WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de éxito (compartido para ambos formularios) -->
+        <div class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4" id="successModal">
+            <div class="bg-white rounded-2xl w-full max-w-md p-10 text-center relative">
+                <button class="absolute top-4 right-4 z-10 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-all duration-300" id="closeSuccessModalBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-green-100 to-emerald-200 rounded-full mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">¡Gracias por tu solicitud!</h3>
+                <p class="text-lg text-gray-600 mb-8">Nos pondremos en contacto contigo en breve para discutir los detalles.</p>
+                <button class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-green-500/30" id="closeSuccessBtn">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="contacto-container"></div>
+    <div id="footer-container"></div>
+    <script src="/TF/assets/js/reut.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script>
+        // ===== CLASE DNI/RUC CONSULTA =====
+        class DNIRUCConsulta {
+            constructor() {
+                this.apiToken = "BIeerB05UhwD4rQHkv4QPWRx0sRZP7AW7DGbpTcGUeWxQMMZYo";
+                this.consultedData = {};
+                this.init();
+            }
+            
+            init() {
+                this.setupDNIRUCInput('buildDni', 'buildConsultBtn', 'buildDniResult', 'buildDniError', 'buildName', 'build');
+                this.setupDNIRUCInput('sellDni', 'sellConsultBtn', 'sellDniResult', 'sellDniError', 'sellName', 'sell');
+            }
+            
+            setupDNIRUCInput(inputId, btnId, resultId, errorId, nameFieldId, modalType) {
+                const input = document.getElementById(inputId);
+                const btn = document.getElementById(btnId);
+                const resultDiv = document.getElementById(resultId);
+                const errorDiv = document.getElementById(errorId);
+                const nameField = document.getElementById(nameFieldId);
+                
+                if (!input || !btn) return;
+
+                input.addEventListener('input', (e) => {
+                    const value = e.target.value.replace(/[^0-9]/g, '');
+                    e.target.value = value;
+                    const isValid = value.length === 8 || value.length === 11;
+                    btn.disabled = !isValid;
+                    
+                    if (value.length === 8) {
+                        btn.innerHTML = '<i class="fas fa-search mr-1"></i>DNI';
+                    } else if (value.length === 11) {
+                        btn.innerHTML = '<i class="fas fa-search mr-1"></i>RUC';
+                    } else {
+                        btn.innerHTML = '<i class="fas fa-search mr-1"></i>Buscar';
+                    }
+                    
+                    this.hideResults(resultDiv, errorDiv);
+                    delete this.consultedData[inputId];
+                    this.toggleFormFields(modalType, isValid && value.length > 0);
+                    
+                    if (isValid) {
+                        setTimeout(() => {
+                            if (input.value === value) {
+                                this.consultarDocumento(value, resultDiv, errorDiv, nameField, inputId, modalType);
+                            }
+                        }, 500);
+                    }
+                });
+                
+                btn.addEventListener('click', () => {
+                    this.consultarDocumento(input.value, resultDiv, errorDiv, nameField, inputId, modalType);
+                });
+            }
+            
+            toggleFormFields(modalType, enable) {
+                const nameField = document.getElementById(`${modalType}Name`);
+                const phoneField = document.getElementById(`${modalType}Phone`);
+                const restFields = document.getElementById(`${modalType}RestFields`);
+                const submitBtn = document.getElementById(`submit${modalType.charAt(0).toUpperCase() + modalType.slice(1)}Form`);
+                
+                if (enable) {
+                    if (nameField) {
+                        nameField.disabled = false;
+                        nameField.classList.remove('bg-gray-100');
+                        nameField.classList.add('bg-white/80');
+                        nameField.placeholder = 'Tu nombre completo';
+                    }
+                    if (phoneField) {
+                        phoneField.disabled = false;
+                        phoneField.classList.remove('bg-gray-100');
+                        phoneField.classList.add('bg-white/80');
+                        phoneField.placeholder = 'Tu número de teléfono';
+                    }
+                } else {
+                    if (nameField) {
+                        nameField.disabled = true;
+                        nameField.classList.add('bg-gray-100');
+                        nameField.classList.remove('bg-white/80');
+                        nameField.placeholder = 'Completa primero tu DNI o RUC';
+                        nameField.value = '';
+                    }
+                    if (phoneField) {
+                        phoneField.disabled = true;
+                        phoneField.classList.add('bg-gray-100');
+                        phoneField.classList.remove('bg-white/80');
+                        phoneField.placeholder = 'Completa primero tu DNI o RUC';
+                    }
+                    if (restFields) {
+                        restFields.classList.add('opacity-50');
+                        this.disableAllFieldsInContainer(restFields);
+                    }
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    }
+                }
+            }
+            
+            enableAllFields(modalType) {
+                const restFields = document.getElementById(`${modalType}RestFields`);
+                const submitBtn = document.getElementById(`submit${modalType.charAt(0).toUpperCase() + modalType.slice(1)}Form`);
+                
+                if (restFields) {
+                    restFields.classList.remove('opacity-50');
+                    this.enableAllFieldsInContainer(restFields);
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            }
+            
+            disableAllFieldsInContainer(container) {
+                const inputs = container.querySelectorAll('input, select, textarea');
+                const labels = container.querySelectorAll('label');
+                
+                inputs.forEach(input => {
+                    input.disabled = true;
+                    if (input.type !== 'radio') {
+                        input.classList.add('bg-gray-100');
+                        input.classList.remove('bg-white/80');
+                    }
+                });
+                
+                labels.forEach(label => {
+                    if (label.getAttribute('for')) {
+                        label.classList.add('cursor-not-allowed', 'text-gray-500');
+                        label.classList.remove('cursor-pointer');
+                    }
+                });
+            }
+            
+            enableAllFieldsInContainer(container) {
+                const inputs = container.querySelectorAll('input, select, textarea');
+                const labels = container.querySelectorAll('label');
+                
+                inputs.forEach(input => {
+                    input.disabled = false;
+                    if (input.type !== 'radio') {
+                        input.classList.remove('bg-gray-100');
+                        input.classList.add('bg-white/80');
+                    }
+                });
+                
+                labels.forEach(label => {
+                    if (label.getAttribute('for')) {
+                        label.classList.remove('cursor-not-allowed', 'text-gray-500');
+                        label.classList.add('cursor-pointer');
+                    }
+                });
+            }
+            
+            async consultarDocumento(numero, resultDiv, errorDiv, nameField, inputId, modalType) {
+                if (!this.validarDocumento(numero)) {
+                    this.showError(errorDiv, 'Número de documento inválido');
+                    return;
+                }
+                
+                const tipo = numero.length === 8 ? 'dni' : 'ruc';
+                this.showLoading(resultDiv, errorDiv);
+                
+                try {
+                    const response = await fetch('/TF/api/api-config/dni-ruc-proxy.php', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                        body: `tipo=${tipo}&numero=${numero}`
+                    });
+                    
+                    if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+                    
+                    const data = await response.json();
+                    this.mostrarResultado(data, tipo, resultDiv, errorDiv, nameField, inputId, modalType);
+                } catch (error) {
+                    console.error('Error en la consulta:', error);
+                    this.showError(errorDiv, `Error al consultar: ${error.message}`);
+                }
+            }
+            
+            validarDocumento(numero) {
+                if (!numero) return false;
+                if (numero.length === 8) return /^\d{8}$/.test(numero);
+                if (numero.length === 11) return /^\d{11}$/.test(numero);
+                return false;
+            }
+            
+            mostrarResultado(data, tipo, resultDiv, errorDiv, nameField, inputId, modalType) {
+                this.hideResults(resultDiv, errorDiv);
+                
+                if (data.code !== "200") {
+                    this.showError(errorDiv, data.mensaje || 'Error en la consulta');
+                    return;
+                }
+                
+                this.consultedData[inputId] = { data, tipo };
+                let nombreCompleto = '';
+                
+                if (tipo === 'dni') {
+                    nombreCompleto = `${data.nombres} ${data.apellido_paterno} ${data.apellido_materno}`.trim();
+                } else {
+                    nombreCompleto = data.razon_social || '';
+                }
+                
+                if (nameField && nombreCompleto) {
+                    this.autoFillNameSilently(nombreCompleto, nameField);
+                }
+                
+                this.enableAllFields(modalType);
+            }
+            
+            autoFillNameSilently(nombreCompleto, nameField) {
+                if (nombreCompleto && nameField) {
+                    nameField.value = nombreCompleto;
+                    nameField.style.backgroundColor = '#f0fdf4';
+                    nameField.style.borderColor = '#22c55e';
+                    setTimeout(() => {
+                        nameField.style.backgroundColor = '';
+                        nameField.style.borderColor = '';
+                    }, 1500);
+                }
+            }
+            
+            showLoading(resultDiv, errorDiv) {
+                this.hideResults(resultDiv, errorDiv);
+                resultDiv.innerHTML = `
+                    <div class="flex items-center text-blue-600 p-2">
+                        <i class="fas fa-spinner fa-spin mr-2"></i>
+                        <span class="text-sm">Consultando datos...</span>
+                    </div>
+                `;
+                resultDiv.classList.remove('hidden');
+            }
+            
+            showError(errorDiv, message) {
+                errorDiv.innerHTML = `
+                    <div class="flex items-center justify-between text-red-700">
+                        <div class="flex items-center">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            <span class="text-sm">${message}</span>
+                        </div>
+                        <button type="button" onclick="this.parentElement.parentElement.classList.add('hidden')" class="text-red-400 hover:text-red-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                errorDiv.classList.remove('hidden');
+            }
+            
+            hideResults(resultDiv, errorDiv) {
+                resultDiv.classList.add('hidden');
+                errorDiv.classList.add('hidden');
+            }
+        }
+
+        // ===== FUNCIONES PARA WHATSAPP =====
+        function formatWhatsAppMessage(formData, formType) {
+            const data = Object.fromEntries(formData.entries());
+            const now = new Date();
+            const dateTime = now.toLocaleString('es-PE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            let message = '';
+            
+            if (formType === 'construccion') {
+                message = `*SOLICITUD DE CONSTRUCCIÓN - T&F INMOBILIARIA*\n\n`;
+                message += `*Fecha y hora:* ${dateTime}\n`;
+                message += `*Nombre completo:* ${data.buildName}\n`;
+                message += `*DNI/RUC:* ${data.buildDni}\n`;
+                message += `*Teléfono:* ${data.buildPhone}\n\n`;
+                message += `*Detalles del proyecto:*\n`;
+                message += `- Tipo de proyecto: ${data.buildType}\n`;
+                message += `- Acción requerida: ${data.buildAction}\n`;
+                message += `- Área del terreno: ${data.buildArea} m²\n`;
+                message += `- Número de pisos: ${data.buildFloors}\n`;
+                message += `- Inicio estimado: ${data.buildStart}\n`;
+                message += `- Estilo arquitectónico: ${data.buildStyle}\n`;
+                
+                if (data.buildComments && data.buildComments.trim() !== '') {
+                    message += `\n*Comentarios adicionales:*\n${data.buildComments}\n`;
+                }
+            } 
+            else if (formType === 'venta') {
+                message = `*SOLICITUD DE VENTA - T&F INMOBILIARIA*\n\n`;
+                message += `*Fecha y hora:* ${dateTime}\n`;
+                message += `*Nombre completo:* ${data.sellName}\n`;
+                message += `*DNI/RUC:* ${data.sellDni}\n`;
+                message += `*Teléfono:* ${data.sellPhone}\n\n`;
+                message += `*Detalles de la propiedad:*\n`;
+                message += `- Tipo de propiedad: ${data.sellType}\n`;
+                message += `- Pisos/áreas construidas: ${data.sellFloors}\n`;
+                message += `- Estado de la propiedad: ${data.sellCondition}\n`;
+                message += `- Fotos disponibles: ${data.sellPhotos}\n`;
+                
+                if (data.sellComments && data.sellComments.trim() !== '') {
+                    message += `\n*Comentarios adicionales:*\n${data.sellComments}\n`;
+                }
+            }
+            
+            message += `\n_Mensaje generado automáticamente desde el formulario web de T&F Inmobiliaria_`;
+            return message;
+        }
+
+        function validateRequiredFields(formData, formType) {
+            const data = Object.fromEntries(formData.entries());
+            
+            if (formType === 'construccion') {
+                const requiredFields = [
+                    'buildName', 'buildDni', 'buildPhone', 
+                    'buildType', 'buildAction', 'buildArea',
+                    'buildFloors', 'buildStart', 'buildStyle'
+                ];
+                
+                return requiredFields.every(field => data[field] && data[field].trim() !== '');
+            } 
+            else if (formType === 'venta') {
+                const requiredFields = [
+                    'sellName', 'sellDni', 'sellPhone',
+                    'sellType', 'sellCondition', 'sellPhotos'
+                ];
+                
+                return requiredFields.every(field => data[field] && data[field].trim() !== '');
+            }
+            
+            return false;
+        }
+
+        async function sendWhatsAppForm(formData, formType) {
+            try {
+                // Validar campos obligatorios
+                if (!validateRequiredFields(formData, formType)) {
+                    return {success: false, message: 'Por favor complete todos los campos requeridos'};
+                }
+                
+                // Crear mensaje para WhatsApp
+                const whatsappMessage = formatWhatsAppMessage(formData, formType);
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                
+                // Número de destino (reemplaza con tu número real)
+                const phoneNumber = '51906877812'; // Ejemplo: Perú +51 987 654 321
+                
+                // Crear enlace de WhatsApp que abre directamente en la app móvil
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+                
+                // Abrir en nueva pestaña
+                window.open(whatsappUrl, '_blank');
+                
+                // Cerrar el modal después de 500ms
+                setTimeout(() => {
+                    closeModal(formType === 'construccion' ? 'buildModal' : 'sellModal');
+                    openModal('successModal');
+                }, 500);
+                
+                return {success: true, message: 'Redirigiendo a WhatsApp...'};
+                
+            } catch (error) {
+                console.error('Error:', error);
+                return {success: false, message: 'Error al procesar el formulario'};
+            }
+        }
+
+        // ===== MANEJO DE CAMPOS "OTRO" =====
+        function setupOtherFields() {
+            // Configuración para el formulario de construcción
+            const buildTypeRadios = document.querySelectorAll('input[name="buildType"]');
+            const buildOtherContainer = document.getElementById('buildTypeOtherContainer');
+            const buildOtherInput = document.getElementById('buildTypeOther');
+            const buildForm = document.getElementById('buildForm');
+
+            if (buildTypeRadios.length && buildOtherContainer && buildOtherInput && buildForm) {
+                buildTypeRadios.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        if (this.value === 'Otro' && this.checked) {
+                            buildOtherContainer.classList.remove('hidden');
+                            buildOtherInput.required = true;
+                        } else {
+                            buildOtherContainer.classList.add('hidden');
+                            buildOtherInput.required = false;
+                        }
+                    });
+                });
+
+                buildForm.addEventListener('submit', function(e) {
+                    const selectedType = document.querySelector('input[name="buildType"]:checked')?.value;
+                    if (selectedType === 'Otro') {
+                        if (!buildOtherInput.value.trim()) {
+                            e.preventDefault();
+                            buildOtherInput.focus();
+                            alert('Por favor especifica el tipo de proyecto');
+                            return;
+                        }
+                        
+                        // Agregar el valor especificado al formulario
+                        const hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = 'buildType';
+                        hiddenInput.value = 'Otro: ' + buildOtherInput.value.trim();
+                        buildForm.appendChild(hiddenInput);
+                        
+                        // Deshabilitar el radio button original
+                        document.querySelector('input[name="buildType"][value="Otro"]').disabled = true;
+                    }
+                });
+            }
+
+            // Configuración para el formulario de venta
+            const sellTypeRadios = document.querySelectorAll('input[name="sellType"]');
+            const sellOtherContainer = document.getElementById('sellTypeOtherContainer');
+            const sellOtherInput = document.getElementById('sellTypeOther');
+            const sellForm = document.getElementById('sellForm');
+
+            if (sellTypeRadios.length && sellOtherContainer && sellOtherInput && sellForm) {
+                sellTypeRadios.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        if (this.value === 'Otro' && this.checked) {
+                            sellOtherContainer.classList.remove('hidden');
+                            sellOtherInput.required = true;
+                        } else {
+                            sellOtherContainer.classList.add('hidden');
+                            sellOtherInput.required = false;
+                        }
+                    });
+                });
+
+                sellForm.addEventListener('submit', function(e) {
+                    const selectedType = document.querySelector('input[name="sellType"]:checked')?.value;
+                    if (selectedType === 'Otro') {
+                        if (!sellOtherInput.value.trim()) {
+                            e.preventDefault();
+                            sellOtherInput.focus();
+                            alert('Por favor especifica el tipo de propiedad');
+                            return;
+                        }
+                        
+                        // Agregar el valor especificado al formulario
+                        const hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = 'sellType';
+                        hiddenInput.value = 'Otro: ' + sellOtherInput.value.trim();
+                        sellForm.appendChild(hiddenInput);
+                        
+                        // Deshabilitar el radio button original
+                        document.querySelector('input[name="sellType"][value="Otro"]').disabled = true;
+                    }
+                });
+            }
+        }
+
+        // ===== CONFIGURACIÓN DE MODALES =====
+        const modals = {
+            buildModal: {
+                id: 'buildModal',
+                formId: 'buildForm',
+                openBtnId: 'openModalBtn2',
+                closeBtnIds: ['closeBuildModalBtn'],
+                firstFieldId: 'buildDni'
+            },
+            sellModal: {
+                id: 'sellModal',
+                formId: 'sellForm',
+                openBtnId: 'openModalBtn3',
+                closeBtnIds: ['closeSellModalBtn'],
+                firstFieldId: 'sellDni'
+            },
+            successModal: {
+                id: 'successModal',
+                closeBtnIds: ['closeSuccessModalBtn', 'closeSuccessBtn']
+            }
+        };
+
+        function openModal(modalName) {
+            const modalConfig = modals[modalName];
+            if (!modalConfig) return;
+            
+            const modalElement = document.getElementById(modalConfig.id);
+            if (modalElement) {
+                modalElement.classList.remove('hidden');
+                modalElement.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+
+                if (modalConfig.firstFieldId) {
+                    const firstField = document.getElementById(modalConfig.firstFieldId);
+                    firstField && setTimeout(() => firstField.focus(), 100);
+                }
+            }
+        }
+
+        function closeModal(modalName) {
+            const modalConfig = modals[modalName];
+            if (!modalConfig) return;
+            
+            const modalElement = document.getElementById(modalConfig.id);
+            if (modalElement) {
+                modalElement.classList.add('hidden');
+                modalElement.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+                
+                if (modalConfig.formId) {
+                    const form = document.getElementById(modalConfig.formId);
+                    if (form) {
+                        form.reset();
+                        form.querySelectorAll('.error-message').forEach(el => el.remove());
+                        form.querySelectorAll('.invalid-field').forEach(el => 
+                            el.classList.remove('invalid-field', 'border-red-500')
+                        );
+                    }
+                }
+            }
+        }
+
+        // ===== CONFIGURACIÓN DE FORMULARIOS =====
+        function setupFormSubmit(formId, formType, successModal) {
+            const form = document.getElementById(formId);
+            if (!form) return;
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (!submitBtn) return;
+                
+                submitBtn.innerHTML = 'Enviando...';
+                submitBtn.disabled = true;
+                
+                const formData = new FormData(form);
+                formData.append('form_type', formType);
+                
+                try {
+                    const response = await sendWhatsAppForm(formData, formType);
+                    
+                    if (response.success) {
+                        closeModal(formType === 'construccion' ? 'buildModal' : 'sellModal');
+                        openModal(successModal);
+                        form.reset();
+                    } else {
+                        alert(response.message);
+                    }
+                } finally {
+                    submitBtn.innerHTML = 'Enviar por WhatsApp <i class="fab fa-whatsapp ml-2"></i>';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // ===== CARRUSEL =====
+        function setupCarousel() {
+            const carousel = document.getElementById('projects-carousel');
+            if (!carousel) return;
+            
+            const slides = document.querySelectorAll('#projects-carousel > div');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const pagination = document.getElementById('pagination');
+            
+            let currentIndex = 0;
+            let slidesToShow = getSlidesToShow();
+            let totalSlides = slides.length;
+            
+            function getSlidesToShow() {
+                if (window.innerWidth < 640) return 1;
+                if (window.innerWidth < 768) return 2;
+                return 3;
+            }
+            
+            function createPagination() {
+                pagination.innerHTML = '';
+                const totalPages = Math.ceil(totalSlides / slidesToShow);
+                
+                for (let i = 0; i < totalPages; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `w-3 h-3 rounded-full cursor-pointer ${i === 0 ? 'bg-secondary' : 'bg-gray-300'}`;
+                    dot.addEventListener('click', () => goToPage(i));
+                    pagination.appendChild(dot);
+                }
+            }
+            
+            function updateCarousel() {
+                const translateX = -currentIndex * (100 / slidesToShow);
+                carousel.style.transform = `translateX(${translateX}%)`;
+                
+                const currentPage = Math.floor(currentIndex / slidesToShow);
+                const dots = document.querySelectorAll('#pagination > div');
+                
+                dots.forEach((dot, index) => {
+                    dot.className = `w-3 h-3 rounded-full cursor-pointer ${index === currentPage ? 'bg-secondary' : 'bg-gray-300'}`;
+                });
+            }
+            
+            function goToPage(pageIndex) {
+                currentIndex = pageIndex * slidesToShow;
+                updateCarousel();
+            }
+            
+            function nextGroup() {
+                currentIndex = currentIndex < totalSlides - slidesToShow ? 
+                    currentIndex + slidesToShow : 0;
+                updateCarousel();
+            }
+            
+            function prevGroup() {
+                currentIndex = currentIndex > 0 ? 
+                    currentIndex - slidesToShow : totalSlides - slidesToShow;
+                updateCarousel();
+            }
+            
+            prevBtn?.addEventListener('click', prevGroup);
+            nextBtn?.addEventListener('click', nextGroup);
+            
+            window.addEventListener('resize', function() {
+                const newSlidesToShow = getSlidesToShow();
+                
+                if (newSlidesToShow !== slidesToShow) {
+                    slidesToShow = newSlidesToShow;
+                    createPagination();
+                    
+                    if (currentIndex > totalSlides - slidesToShow) {
+                        currentIndex = Math.max(0, totalSlides - slidesToShow);
+                    }
+                    
+                    updateCarousel();
+                }
+            });
+            
+            createPagination();
+            updateCarousel();
+        }
+
+        // ===== TELÉFONO INTERNACIONAL =====
+        function setupPhoneInputs() {
+            const commonOptions = {
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+                preferredCountries: ['pe', 'us', 'mx', 'co', 'es', 'ar', 'cl'],
+                separateDialCode: true,
+                autoFormat: false,
+                nationalMode: false,
+                initialCountry: "auto",
+                geoIpLookup: function(callback) {
+                    fetch("https://ipapi.co/json")
+                        .then(res => res.json())
+                        .then(data => callback(data.country_code))
+                        .catch(() => callback("pe"));
+                },
+            };
+            
+            const phoneInputs = [
+                {inputId: 'buildPhone', formId: 'buildForm'},
+                {inputId: 'sellPhone', formId: 'sellForm'}
+            ];
+            
+            phoneInputs.forEach(({inputId, formId}) => {
+                const input = document.getElementById(inputId);
+                if (!input) return;
+                
+                const iti = window.intlTelInput(input, commonOptions);
+                input.addEventListener('blur', () => validatePhoneNumber(input, iti));
+                
+                const form = document.getElementById(formId);
+                form?.addEventListener('submit', function(e) {
+                    if (!intlTelInputUtils.isValidNumber(input.value, iti.getSelectedCountryData().iso2)) {
+                        e.preventDefault();
+                        validatePhoneNumber(input, iti);
+                    } else {
+                        const countryData = iti.getSelectedCountryData();
+                        input.value = `+${countryData.dialCode}${input.value}`;
+                    }
+                });
+            });
+            
+            function validatePhoneNumber(input, iti) {
+                const errorMsg = input.nextElementSibling;
+                
+                if (errorMsg?.classList.contains('error-message')) {
+                    errorMsg.remove();
+                    input.classList.remove('invalid-field', 'border-red-500');
+                }
+                
+                if (input.value.trim()) {
+                    const countryData = iti.getSelectedCountryData();
+                    const isValid = intlTelInputUtils.isValidNumber(input.value, countryData.iso2);
+                    
+                    if (!isValid) {
+                        const errorElement = document.createElement('p');
+                        errorElement.className = 'error-message absolute text-red-500 text-sm mt-1';
+                        errorElement.textContent = `Número inválido para ${countryData.name}`;
+                        
+                        input.parentNode.style.position = 'relative';
+                        input.parentNode.appendChild(errorElement);
+                        
+                        input.classList.add('invalid-field', 'border-red-500');
+                    }
+                }
+            }
+        }
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar DNI/RUC consulta
+            new DNIRUCConsulta();
+            
+            // Configurar eventos de modal
+            Object.entries(modals).forEach(([modalName, config]) => {
+                // Botones de apertura
+                if (config.openBtnId) {
+                    document.getElementById(config.openBtnId)?.addEventListener('click', () => openModal(modalName));
+                }
+                
+                // Botones de cierre
+                config.closeBtnIds?.forEach(btnId => {
+                    document.getElementById(btnId)?.addEventListener('click', () => closeModal(modalName));
+                });
+                
+                // Cerrar al hacer clic fuera
+                document.getElementById(config.id)?.addEventListener('click', (e) => {
+                    if (e.target === document.getElementById(config.id)) {
+                        closeModal(modalName);
+                    }
+                });
+            });
+            
+            // Configurar formularios
+            setupFormSubmit('buildForm', 'construccion', 'successModal');
+            setupFormSubmit('sellForm', 'venta', 'successModal');
+            
+            // Configurar carrusel
+            setupCarousel();
+            
+            // Configurar inputs de teléfono
+            setupPhoneInputs();
+            
+            // Configurar campos "Otro" en los formularios
+            setupOtherFields();
+        });
+    </script>
+</body>
+</html>

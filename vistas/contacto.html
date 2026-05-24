@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="icon" type="image/x-icon" href="/TF/assets/img/tyf.ico">
+    <link rel="stylesheet" href="/TF/assets/css/contacto.css">
+    <link rel="stylesheet" href="/TF/assets/css/global.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css?v=6.4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css"/>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#2e8b57', 'primary-light': '#3cb371', secondary: '#1a5276', dark: '#273746', light: '#f8f9fa' },
+                    animation: { 'floating': 'floating 3s ease-in-out infinite' },
+                    keyframes: { floating: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } } }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans bg-gradient-to-br from-gray-100 to-gray-50 text-gray-800 overflow-x-hidden">
+    <div id="nav-container"></div>
+    
+    <div class="text-center py-12 animate_animated animate_fadeInDown">
+        <h1 class="wotm mb-8">¡Cuentanos tu idea!</h1>
+        <p class="info-message mb-8">
+            Rellena el siguiente formulario y nos pondremos en contacto contigo lo antes posible. ¡No esperes más,
+            cuéntanos lo que tienes en mente!
+        </p>
+    </div>
+
+    <section class="flex flex-col md:flex-row justify-center items-center px-4">
+        <div class="glassmorphism p-8 rounded-lg shadow-lg w-full max-w-md md:max-w-2xl floating">
+            <h2 class="text-2xl font-bold mb-4 text-[#2e8b57]">Formulario de contacto</h2>
+            <form id="contactForm" class="needs-validation" novalidate>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nombre" class="block text-gray-700 font-medium mb-2">Nombre*</label>
+                        <input type="text" id="nombre" name="nombre" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" title="Solo letras y espacios">
+                        <div class="text-red-500 text-sm mt-1 hidden" id="nombre-error">Por favor ingrese un nombre válido</div>
+                    </div>
+                    <div>
+                        <label for="apellido" class="block text-gray-700 font-medium mb-2">Apellido*</label>
+                        <input type="text" id="apellido" name="apellido" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" title="Solo letras y espacios">
+                        <div class="text-red-500 text-sm mt-1 hidden" id="apellido-error">Por favor ingrese un apellido válido</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="dni" class="block text-gray-700 font-medium mb-2">DNI*</label>
+                        <input type="text" id="dni" name="dni" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" pattern="[0-9]{8}" title="8 dígitos numéricos">
+                        <div class="text-red-500 text-sm mt-1 hidden" id="dni-error">Ingrese 8 dígitos numéricos</div>
+                    </div>
+                    <div>
+                        <label for="telefono" class="block text-gray-700 font-medium mb-2">Teléfono*</label>
+                            <input type="tel" id="telefono" name="telefono" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" pattern="[0-9]{9}" title="9 dígitos numéricos">
+                            <div class="text-red-500 text-sm mt-1 hidden" id="telefono-error">Ingrese 9 dígitos numéricos</div>
+                    </div>
+                </div>
+                <div>
+                    <label for="correo" class="block text-gray-700 font-medium mb-2">Correo electrónico*</label>
+                    <input type="email" id="correo" name="correo" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" title="Formato de correo válido (ejemplo@gmail.com)">
+                    <div class="text-red-500 text-sm mt-1 hidden" id="correo-error">Ingrese un correo electrónico válido</div>
+                </div>
+                <div>
+                    <label for="tipo_consulta" class="block text-gray-700 font-medium mb-2">Tipo de Consulta*</label>
+                       <select id="tipo_consulta" name="tipo_consulta" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            <option value="" disabled selected>Seleccione una opción</option>
+                                <option value="Compra de inmueble">Compra de inmueble</option>
+                                <option value="Alquiler de inmueble">Alquiler de inmueble</option>
+                                <option value="Venta de propiedad">Venta de propiedad</option>
+                                <option value="Compra de propiedad">Compra de propiedad</option>
+                                <option value="lotes en preventa">Lotes en Preventa</option>
+                                <option value="proyecto techo propio">Proyecto Techo Propio</option>
+                                <option value="otro">Otro</option>
+                        </select>
+                    <div class="text-red-500 text-sm mt-1 hidden" id="tipo_consulta-error">Seleccione un tipo de consulta</div>
+                </div>
+                <div>
+                    <label for="mensaje" class="block text-gray-700 font-medium mb-2">Mensaje*</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all"></textarea>
+                    <div class="text-red-500 text-sm mt-1 hidden" id="mensaje-error">Por favor ingrese su mensaje</div>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white p-3 rounded-lg font-medium transition-all duration-300 shadow hover:shadow-lg">Enviar Mensaje <i class="fab fa-whatsapp ml-2"></i></button>
+            </form>
+            <div id="responseMessage" class="mt-4 hidden"></div>
+        </div>
+        <div class="hidden md:block ml-8">
+            <img id="teffi" src="/TF/assets/img/teffi.webp" alt="Asesor" class="rounded-lg shadow-lg">
+        </div>
+    </section>            
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading" data-aos="fade-down">Nuestra Ubicación</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade" data-aos-delay="200">Visítenos en nuestra oficina principal para una atención personalizada</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="w-full lg:w-2/3 flex items-center" data-aos="fade-right">
+                    <div class="rounded-xl overflow-hidden shadow-lg w-full">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.955910386931!2d-79.83439392518298!3d-6.775221066256036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904cef2b72004633%3A0xfc15af020347bf0!2sBoulevard!5e0!3m2!1ses-419!2spe!4v1741466058206!5m2!1ses-419!2spe" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/3" data-aos="fade-left">
+                    <div class="bg-white p-8 h-full rounded-lg shadow-md border-l-4 border-primary">
+                        <h3 class="text-xl font-bold mb-6 flex items-center font-heading"><i class="fas fa-building text-primary mr-3"></i>T&F Asesoría y Consultoría Inmobiliaria E.I.R.L.</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start"><i class="fas fa-id-card text-primary mt-1 mr-3"></i><div><p class="font-medium">RUC:</p><p class="text-gray-600">20607269875</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i><div><p class="font-medium">Dirección:</p><p class="text-gray-600">Cal. Mariscal Domingo Nieto Nro. 480, Cercado de Chiclayo</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-phone-alt text-primary mt-1 mr-3"></i><div><p class="font-medium">Teléfono:</p><p class="text-gray-600">+51 987 654 321</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-envelope text-primary mt-1 mr-3"></i><div><p class="font-medium">Email:</p><p class="text-gray-600">tyfasesoriainmobiliaria@gmail.com</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-clock text-primary mt-1 mr-3"></i><div><p class="font-medium">Horario de atención:</p><p class="text-gray-600">Lunes a Sábado: 9:30 am - 7:00 pm</p><p class="text-gray-600">Domingos: Cerrado</p></div></div>
+                        </div>
+                        
+                        <div class="flex mt-8 justify-center">
+                            <a href="https://www.google.com/maps?q=Cal.+Mariscal+Domingo+Nieto+Nro.+480,+Cercado+de+Chiclayo" target="_blank" class="bg-primary hover:bg-primary-light text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 inline-flex items-center"><i class="fas fa-directions mr-2"></i> Ver en Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="contacto-container"></div>
+    <div id="footer-container"></div>
+
+    <script src="/TF/assets/js/reut.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+    <script>
+        //teffi-parpadeo
+        const teffiAbierto = new Image();
+        teffiAbierto.src = '/TF/assets/img/teffi.webp';
+        const teffiCerrado = new Image();
+        teffiCerrado.src = '/TF/assets/img/teffi_ojocerrado.webp';
+        function parpadear() {
+            const teffi = document.getElementById('teffi');
+            teffi.src = teffiCerrado.src;
+            setTimeout(() => {
+                teffi.src = teffiAbierto.src;
+            }, 100);
+        }
+
+        function iniciarParpadeo() {
+            const intervalo = Math.random() * 2000 + 1000;
+            setTimeout(() => {
+                parpadear();
+                iniciarParpadeo();
+            }, intervalo);
+        }
+        window.onload = iniciarParpadeo;
+    </script>
+</body>
+</html>
